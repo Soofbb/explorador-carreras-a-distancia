@@ -85,6 +85,18 @@ body {
   }
 }
 
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .card-carrera:active {
+    border-color: rgb(22 125 141 / 0.45);
+    box-shadow: 0 4px 14px rgb(7 27 43 / 0.12);
+    transform: scale(0.985);
+  }
+
+  .card-carrera:active::before {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-carrera,
   .card-carrera::before,
