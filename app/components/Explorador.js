@@ -60,7 +60,7 @@ export default function Explorador({ carreras }) {
               <button
                 type="button"
                 onClick={() => cambiar(a.clave, "")}
-                className="inline-flex items-center gap-2 rounded-full bg-acento px-3 py-1 text-sm font-semibold text-fondo hover:bg-acento/85"
+                className="inline-flex items-center gap-2 rounded-full bg-fondo px-3 py-1 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-acento"
                 aria-label={`Quitar filtro: ${a.texto}`}
               >
                 {a.texto}
@@ -72,8 +72,8 @@ export default function Explorador({ carreras }) {
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-lg" aria-live="polite">
-          <strong className="text-2xl">{resultados.length}</strong>{" "}
+        <p className="flex items-center gap-2 text-lg" aria-live="polite">
+          <strong className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-acento px-3 text-lg text-white shadow-sm">{resultados.length}</strong>{" "}
           {resultados.length === 1 ? "carrera" : "carreras"}
         </p>
 
@@ -83,7 +83,7 @@ export default function Explorador({ carreras }) {
             <select
               value={filtros.orden}
               onChange={(e) => cambiar("orden", e.target.value)}
-              className="rounded-lg border border-secundario/40 bg-superficie px-3 py-2"
+              className="rounded-lg border border-texto/15 bg-white/90 px-3 py-2 text-texto shadow-sm"
             >
               {ORDENES.map((o) => (
                 <option key={o.valor} value={o.valor}>
@@ -95,7 +95,7 @@ export default function Explorador({ carreras }) {
           <button
             type="button"
             onClick={limpiar}
-            className="rounded-lg border border-acento px-4 py-2 font-semibold text-acento hover:bg-acento/15"
+            className="rounded-lg border border-acento bg-white/70 px-4 py-2 font-semibold text-acento transition-colors hover:bg-acento/10"
           >
             Limpiar filtros
           </button>
@@ -105,7 +105,7 @@ export default function Explorador({ carreras }) {
       {resultados.length === 0 ? (
         <SinResultados onLimpiar={limpiar} />
       ) : (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {resultados.map((c) => (
             <li key={c.id} className="flex">
               <TarjetaCarrera carrera={c} />
