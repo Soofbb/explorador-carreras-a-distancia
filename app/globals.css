@@ -1,35 +1,94 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fondo: #ffe3d8;       /* fondo de la página */
-  /*--color-fondo: #0a043c;       /* fondo de la página */
-  --color-superficie: #435585;  /* tarjetas, panel de filtros, menús */
-  /*--color-texto: #ffffff;       /* texto principal y títulos */
-  --color-texto: #0a043c;       /* texto principal y títulos */
-  --color-secundario: #bbbbbb;  /* texto secundario, etiquetas, bordes suaves */
-  --color-acento: #0a043c;      /* botones, filtros activos, links, foco */
-  --color-error: #ff8a8a;       /* solo para mensajes de error */
+  --color-fondo: #eeeeee;
+  --color-superficie: #ffffff;
+  --color-texto: #071b2b;
+  --color-secundario: #071b2b;
+  --color-acento: #167d8d;
+  --color-acento-suave: #98ded9
+  --color-error: #9b1c1c;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
+  min-height: 100vh;
   background-color: var(--color-fondo);
-  background-image: linear-gradient(
-    180deg,
-    var(--color-fondo) 0%,
-    var(--color-superficie) 100%
-  );
-  background-attachment: fixed;
+  background-image:
+    radial-gradient(ellipse at 92% 0%, rgb(185 228 232 / 0.72), transparent 34rem),
+    linear-gradient(150deg, #eeeeee 0%, #f8fcfc 48%, #eeeeee 100%);
   color: var(--color-texto);
 }
 
+.card-carrera {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(7 27 43 / 0.08);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(185 228 232 / 0.3), transparent 58%),
+    #ffffff;
+  color: var(--color-texto);
+  box-shadow: 0 8px 24px rgb(7 27 43 / 0.08);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
 
-/* Foco visible con el color de acento (teclado) */
+.card-carrera::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-acento);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.panel-filtros {
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.62);
+  box-shadow: 0 10px 30px rgb(7 27 43 / 0.07);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.link-oficial .flecha-link {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-acento);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-carrera:hover {
+    border-color: rgb(22 125 141 / 0.45);
+    box-shadow: 0 16px 36px rgb(7 27 43 / 0.14);
+    transform: translateY(-4px);
+  }
+
+  .card-carrera:hover::before {
+    transform: scaleX(1);
+  }
+
+  .link-oficial:hover .flecha-link {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-carrera,
+  .card-carrera::before,
+  .link-oficial .flecha-link {
+    transition: none;
+  }
 }
