@@ -6,7 +6,7 @@ export default function SinResultados({ onLimpiar }) {
       <button
         type="button"
         onClick={onLimpiar}
-        className="mt-4 rounded-lg bg-acento px-5 py-2 font-semibold text-fondo hover:bg-acento/85"
+        className="mt-4 rounded-lg bg-acento px-5 py-2 font-semibold text-white hover:bg-acento/85"
       >
         Limpiar filtros
       </button>
