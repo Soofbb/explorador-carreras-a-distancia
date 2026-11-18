@@ -1,0 +1,62 @@
+# ============================================================
+# .gitignore - Explorador de carreras
+# IMPORTANTE: este archivo solo afecta a archivos que todavia NO
+# fueron subidos a Git. Si un archivo ya esta commiteado, hay que
+# sacarlo del control de versiones (git rm --cached <archivo>) y,
+# si contenia un secreto, revocarlo/rotarlo.
+# ============================================================
+
+# --- Secretos y variables de entorno ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets/
+
+# --- Datos privados y bases de datos locales ---
+private/
+datos-privados/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+
+# --- Vercel ---
+.vercel
+
+# --- Node / Next.js / Vite ---
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.cache/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Python (scripts de limpieza de datos) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Herramientas de IA (configuracion local) ---
+.claude/settings.local.json
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+.idea/
+*.log

@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #ffe3d8;       /* fondo de la página */
+  /*--color-fondo: #0a043c;       /* fondo de la página */
+  --color-superficie: #435585;  /* tarjetas, panel de filtros, menús */
+  /*--color-texto: #ffffff;       /* texto principal y títulos */
+  --color-texto: #0a043c;       /* texto principal y títulos */
+  --color-secundario: #bbbbbb;  /* texto secundario, etiquetas, bordes suaves */
+  --color-acento: #0a043c;      /* botones, filtros activos, links, foco */
+  --color-error: #ff8a8a;       /* solo para mensajes de error */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-fondo);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-fondo) 0%,
+    var(--color-superficie) 100%
+  );
+  background-attachment: fixed;
+  color: var(--color-texto);
+}
+
+
+/* Foco visible con el color de acento (teclado) */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
