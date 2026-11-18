@@ -22,6 +22,9 @@ export default function Home() {
       <footer className="mt-12 border-t border-secundario/30 pt-4 text-sm text-center">
       Antes de decidir, confirmá siempre la información en el sitio oficial
       de cada universidad.
+       <p className="mt-3 text-center text-xs text-secundario/70">
+          Sofia L · 2026
+        </p>
       </footer>
     </main>
   );
